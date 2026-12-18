@@ -1,0 +1,18 @@
+{
+  "toy": {
+    "J": 4,
+    "L": 1,
+    "D": 3,
+    "T": 1,
+    "I": 1,
+    "r": 1,
+    "K": 1,
+    "min_size_of_group": 2,
+    "max_size_of_group": 4,
+    "time_of_course": [4],
+    "Penalty": [[0.5]],
+    "times_in_Hour": 4,
+    "time_teacher_limit": 4,
+    "time_teacher_break": 1
+  }
+}

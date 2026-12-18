@@ -1,0 +1,2 @@
+examples/**/*.txt -text
+examples/**/dim.json -text

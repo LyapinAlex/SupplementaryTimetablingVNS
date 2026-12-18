@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "msvc-x64",
+      "hidden": true,
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "SCHOOL_TIMETABLE_BUILD_PYTHON_BINDINGS": false
+      }
+    },
+    {
+      "name": "vs2019",
+      "inherits": "msvc-x64",
+      "displayName": "Visual Studio 2019 x64",
+      "generator": "Visual Studio 16 2019"
+    },
+    {
+      "name": "vs2022",
+      "inherits": "msvc-x64",
+      "displayName": "Visual Studio 2022 x64",
+      "generator": "Visual Studio 17 2022"
+    },
+    {
+      "name": "vs2026",
+      "inherits": "msvc-x64",
+      "displayName": "Visual Studio 2026 x64",
+      "generator": "Visual Studio 18 2026"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "vs2019-debug",
+      "configurePreset": "vs2019",
+      "configuration": "Debug"
+    },
+    {
+      "name": "vs2019-release",
+      "configurePreset": "vs2019",
+      "configuration": "Release"
+    },
+    {
+      "name": "vs2022-debug",
+      "configurePreset": "vs2022",
+      "configuration": "Debug"
+    },
+    {
+      "name": "vs2022-release",
+      "configurePreset": "vs2022",
+      "configuration": "Release"
+    },
+    {
+      "name": "vs2026-debug",
+      "displayName": "Build Visual Studio 2026 Debug",
+      "configurePreset": "vs2026",
+      "configuration": "Debug"
+    },
+    {
+      "name": "vs2026-release",
+      "displayName": "Build Visual Studio 2026 Release",
+      "configurePreset": "vs2026",
+      "configuration": "Release"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+name: timetabling
+channels:
+  - defaults
+dependencies:
+  - python>=3.10,<3.16
+  - pip
+  - scikit-build-core>=0.10
+  - pybind11>=3.1
+  - matplotlib-base>=3.8

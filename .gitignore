@@ -1,0 +1,44 @@
+# CMake and native-extension build products
+/build/
+/tmp
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+/docs
+*.cmake.user
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exp
+*.pyd
+
+# Python packages, caches and test artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.test-tmp/
+*.egg-info/
+/dist/
+
+# Archive outputs stay separate from the solver build
+node_modules/
+/outputs/**/*.exe
+
+# Generated solver exports
+/benchmark/results/
+/results/toy/
+/results/toy-next/
+/results/toy-config/
+/results/toy-resumed/
+
+
+# Local input data sets
+/data/
+/input/
+/benchmark/instances/
+
+# Local editor settings
+/.vscode/
+

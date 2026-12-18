@@ -1,0 +1,18 @@
+{
+  "$schema": "./vns.schema.json",
+  "input": "../examples/small/test_1.txt",
+  "instance_config": null,
+  "initial_solution": null,
+  "output_dir": "../results/runs/small/test_1/start",
+  "options": {
+    "time_limit_seconds": 5,
+    "random_seed": 42,
+    "shake_removal_rates": [0.05, 0.075, 0.125, 0.2],
+    "theta_min": 0.0,
+    "theta_max": 1.0,
+    "theta_partitions": 3,
+    "collect_diagnostics": false,
+    "collect_trace": false,
+    "print_vnd_summary": false
+  }
+}

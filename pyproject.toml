@@ -1,0 +1,28 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "school-timetable"
+version = "0.1.0"
+description = "GFP and VNS for supplementary school timetabling"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+visualization = ["matplotlib>=3.8"]
+milp = ["ortools>=9.12,<10"]
+
+[tool.scikit-build]
+sdist.exclude = ["outputs/**", "paper/**", "paper_working/**", "final_paper/**", "docs/**", "*.log", "CG_UB.json", "ub.json"]
+cmake.version = ">=3.20"
+wheel.packages = ["school_timetable"]
+build-dir = "build/python/{wheel_tag}"
+
+[tool.scikit-build.cmake.define]
+SCHOOL_TIMETABLE_BUILD_PYTHON_BINDINGS = "ON"
+
+[[tool.scikit-build.overrides]]
+if.platform-system = "^win32$"
+cmake.version = ">=4.2"
+cmake.args = ["-G", "Visual Studio 18 2026"]
+build-dir = "build/python-vns/{wheel_tag}"

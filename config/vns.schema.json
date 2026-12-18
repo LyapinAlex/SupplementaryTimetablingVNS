@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Запуск VNS для одного примера",
+  "description": "Относительные пути задаются от каталога файла конфигурации.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["input", "output_dir"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "input": {
+      "$ref": "#/$defs/path",
+      "description": "TXT с выбором курса и доступностью учеников."
+    },
+    "output_dir": {
+      "$ref": "#/$defs/path",
+      "description": "Папка нового solution.json и включённых журналов."
+    },
+    "instance_config": {
+      "$ref": "#/$defs/optionalPath",
+      "description": "JSON параметров задачи. При null используются одноимённый JSON или dim.json."
+    },
+    "initial_solution": {
+      "$ref": "#/$defs/optionalPath",
+      "description": "Сохранённое расписание для продолжения. При null начальные группы строит GFP."
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time_limit_seconds": {
+          "type": "number", "minimum": 0, "default": 300,
+          "description": "Новый бюджет VNS в секундах. Ноль оставляет стартовое решение."
+        },
+        "random_seed": {
+          "type": "integer", "minimum": 0, "maximum": 18446744073709551615, "default": 0,
+          "description": "Начальное значение генератора случайных чисел."
+        },
+        "shake_removal_rates": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+          "default": [0.05, 0.075, 0.125, 0.2],
+          "description": "Доли групп для удаления по уровням SHAKE в порядке обхода."
+        },
+        "theta_min": {
+          "type": "number", "minimum": 0, "maximum": 1, "default": 0,
+          "description": "Нижняя граница θ. Условие theta_min ≤ theta_max проверяет загрузчик."
+        },
+        "theta_max": {
+          "type": "number", "minimum": 0, "maximum": 1, "default": 1,
+          "description": "Начальное значение θ на каждом уровне SHAKE."
+        },
+        "theta_partitions": {
+          "type": "integer", "minimum": 0, "maximum": 18446744073709551615, "default": 3,
+          "description": "Число промежуточных точек между границами θ."
+        },
+        "collect_diagnostics": {
+          "type": "boolean", "default": true,
+          "description": "Собирать контрольные точки. При false отключаются также профиль и вывод VND."
+        },
+        "collect_trace": {
+          "type": "boolean", "default": false,
+          "description": "При включённой диагностике сохранять подробный профиль и отчёты VND."
+        },
+        "print_vnd_summary": {
+          "type": "boolean", "default": true,
+          "description": "При включённой диагностике выводить сводки VND в консоль."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "path": { "type": "string", "pattern": "\\S" },
+    "optionalPath": {
+      "anyOf": [{ "$ref": "#/$defs/path" }, { "type": "null" }],
+      "default": null
+    }
+  }
+}
